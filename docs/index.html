@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA ULTRA | منصة توليد الفيديو بالذكاء الاصطناعي</title>
+<meta name="description" content="NOVA ULTRA منصة عربية لتوليد الفيديو السينمائي بنموذج مبني من الصفر. المشروع في مرحلته الأولى.">
+<meta name="theme-color" content="#04050a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/nova.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="icon" href="assets/logo.svg">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8be4ff"/><stop offset="1" stop-color="#0a7bff"/></linearGradient>
+<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="mark" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="13" fill="#080a12" stroke="#14c2ff" stroke-opacity=".55" stroke-width="1.5"/>
+<g filter="url(#g)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 35V13M34 35V13" stroke="url(#b)" stroke-width="4.2"/><path d="M14 13L34 35" stroke="#ffe600" stroke-width="4.2"/></g></symbol></defs></svg>
+<div class="bg-layers"></div><div class="grain"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="NOVA ULTRA">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>
+      <b>NOVA <em>ULTRA</em></b>
+    </a>
+    <nav class="nav-links" aria-label="الأقسام">
+      <a href="#engine">المحرك</a><a href="studio.html">الاستوديو</a><a href="works.html">الأعمال</a><a href="quality.html">المستويات</a><a href="how-it-works.html">كيف يعمل</a><a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="dashboard.html">ابدأ الآن</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="hero-flare" aria-hidden="true"></div>
+  <span class="chip yellow rv"><i></i> المرحلة الأولى · نموذج قيد البناء من الصفر</span>
+  <h1 class="rv" style="--d:.08s">اصنع سينما<br><span class="glow-text">لم تُصوَّر من قبل</span></h1>
+  <p class="lead rv" style="--d:.16s">
+    <span class="latin">NOVA ULTRA</span> منصة عربية أولًا لتوليد الفيديو السينمائي. لا نعتمد على أي واجهة توليد خارجية:
+    نبني النموذج بأنفسنا، من ترميز النص إلى فك الإطارات، ونوثّق كل خطوة بصدق، ما اكتمل وما هو تجريبي وما هو مخطط.
+  </p>
+  <div class="hero-cta rv" style="--d:.24s">
+    <a class="btn btn-primary" href="dashboard.html">ابدأ الآن <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-ghost" href="studio.html">استكشف الاستوديو</a>
+  </div>
+
+  <!-- cinematic showcase -->
+  <div class="stage glass rv" style="--d:.32s" id="stage">
+    <canvas id="latent" width="640" height="360" aria-label="محاكاة بصرية لإزالة الضجيج من كمون الفيديو"></canvas>
+    <div class="hud tl latin">NOVA&nbsp;CINEMA</div>
+    <div class="hud tr"><span class="live"></span><span class="mono" id="tc">00:00:00:00</span></div>
+    <div class="hud bl"><span class="chip blue"><i></i> إزالة الضجيج</span> <span class="mono" id="pct">100%</span></div>
+    <div class="hud br">رسم توضيحي مُولَّد بالكود، وليس مخرجات النموذج</div>
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="scrub"><b id="scrub"></b></div>
+  </div>
+
+  <ul class="stats rv" style="--d:.1s">
+    <li><b class="latin">8</b><span>وحدات محرك</span></li>
+    <li><b class="latin">3.27M</b><span>معاملات نموذج الأساس البحثي</span></li>
+    <li><b class="latin">0</b><span>واجهات توليد خارجية</span></li>
+    <li><b class="latin">RTL</b><span>عربي أولًا</span></li>
+  </ul>
+</section>
+
+<!-- ENGINE FEATURES -->
+<section class="section wrap" id="engine">
+  <div class="section-head">
+    <span class="eyebrow rv">محرك NOVA</span>
+    <h2 class="h2 rv">ثماني وحدات. <span class="glow-text">محرك واحد.</span></h2>
+    <p class="lead rv">كل وحدة لها مسؤولية واحدة واضحة وحالة معلنة. الشارة على كل بطاقة هي الحالة الفعلية في المستودع اليوم، وليست وعدًا.</p>
+  </div>
+  <div class="bento" id="bento"></div>
+</section>
+
+<!-- SAMPLE WORK -->
+<section class="section wrap" id="work">
+  <div class="section-head">
+    <span class="eyebrow rv">معرض الأعمال</span>
+    <h2 class="h2 rv">كيف سيبدو <span class="glow-text">الاستوديو</span></h2>
+    <p class="lead rv">هذه بطاقات تصميم توضيحية للواجهة مرسومة بـ CSS. هي ليست فيديوهات ولا مخرجات من النموذج، ولن نعرض مخرجات حقيقية قبل أن ينتجها نموذج مُدرَّب فعلًا.</p>
+  </div>
+  <div class="works" id="works"></div>
+</section>
+
+<!-- TIERS -->
+<section class="section wrap" id="tiers">
+  <div class="section-head">
+    <span class="eyebrow rv">مستويات الجودة</span>
+    <h2 class="h2 rv">أربع درجات من <span class="glow-text">الإتقان</span></h2>
+    <p class="lead rv">الأرقام أهداف تصميمية للمراحل القادمة. المنفَّذ اليوم هو حدود الإطارات لكل مستوى في الواجهة البرمجية فقط.</p>
+  </div>
+  <div class="tiers">
+    <article class="glass hover tier rv"><span class="chip dim">للتجربة السريعة</span><h3>المسودة</h3><p>معاينة تجريبية سريعة لاختبار الفكرة والإيقاع.</p><ul><li>حتى <b class="latin">8</b> إطارات <em>(مطبّق في API، يقابل spark)</em></li><li>هدف الدقة: 480p <em>(لم يُختبر)</em></li></ul></article>
+    <article class="glass hover tier featured rv" style="--d:.1s"><span class="chip yellow"><i></i> الأكثر توازنًا</span><h3>القياسية</h3><p>جودة متوازنة بحركة كاميرا وأسلوب مضبوط.</p><ul><li>حتى <b class="latin">12</b> إطارًا <em>(مطبّق في API، يقابل pro)</em></li><li>هدف الدقة: 720p <em>(لم يُختبر)</em></li></ul></article>
+    <article class="glass hover tier rv" style="--d:.2s"><span class="chip blue">تفاصيل أفضل</span><h3>العالية</h3><p>حركة أكثر اتساقًا وتفاصيل أدق.</p><ul><li>حتى <b class="latin">16</b> إطارًا <em>(مطبّق في API، يقابل ultra)</em></li><li>هدف الدقة: 1080p <em>(لم يُختبر)</em></li></ul></article>
+    <article class="glass hover tier rv" style="--d:.3s"><span class="chip dim">مخطط</span><h3>السينمائية</h3><p>أعلى جودة يدعمها النموذج فعليًا.</p><ul><li>غير موجودة في API بعد <em>(مخطط)</em></li><li>سلّم الدقة حتى 4K <em>(غير مدعوم)</em></li></ul></article>
+  </div>
+  <p class="lead" style="margin-top:22px"><a class="link" href="quality.html">صفحة مستويات الجودة وسلّم الدقة كاملة</a></p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section wrap" id="how">
+  <div class="section-head">
+    <span class="eyebrow rv">كيف يعمل الذكاء الاصطناعي</span>
+    <h2 class="h2 rv">من الكلمة إلى <span class="glow-text">الإطار</span></h2>
+    <p class="lead rv">نموذج انتشار كموني للفيديو: يتعلم إزالة الضجيج من تمثيلات مضغوطة للإطارات، مع انتباه مكاني وزمني داخل كل كتلة.</p>
+  </div>
+  <div class="how">
+    <ol class="steps">
+      <li class="rv"><span class="n latin">01</span><div><h4>NOVA BRAIN</h4><p>يحوّل الوصف العربي أو الإنجليزي إلى تمثيل رقمي (بايتات UTF-8 ثم مشفّر Transformer).</p></div></li>
+      <li class="rv"><span class="n latin">02</span><div><h4>NOVA CINEMA</h4><p>يضيف نوع اللقطة وحركة الكاميرا كشروط للتوليد.</p></div></li>
+      <li class="rv"><span class="n latin">03</span><div><h4>NOVA MOTION</h4><p>انتباه زمني بين الإطارات يحافظ على اتساق الحركة.</p></div></li>
+      <li class="rv"><span class="n latin">04</span><div><h4>NOVA VISION</h4><p>يفك الكمون إلى إطارات مرئية.</p></div></li>
+      <li class="rv"><span class="n latin">05</span><div><h4>NOVA RENDERER</h4><p>يجمع الإطارات في ملف MP4 عبر <span class="latin">FFmpeg</span>.</p></div></li>
+    </ol>
+    <div class="code glass rv" dir="ltr">
+      <div class="code-bar"><i></i><i></i><i></i><span class="mono">nova/foundation/blocks.py</span></div>
+<pre class="mono">class SpatioTemporalBlock(nn.Module):
+    def forward(self, x, cond, text, mask, T, S):
+        x = x + g1 * self.spatial(mod(n1(x)), T, S)
+        x = x + g2 * self.temporal(mod(n2(x)), T, S)  # NOVA MOTION
+        x = x + self.cross(n3(x), text, mask)         # NOVA BRAIN
+        x = x + g3 * self.mlp(mod(n4(x)))
+        return x</pre>
+      <div class="code-foot"><span class="chip yellow"><i></i> تجريبي</span><span>الكود حقيقي ويعمل. الأوزان غير مُدرَّبة على بيانات حقيقية.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="wrap cta-wrap">
+  <div class="cta glass rv">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <h2 class="h2">ابنِ معنا <span class="glow-text">الجيل القادم</span></h2>
+    <p class="lead">افتح لوحة التحكم، شغّل مهمة تجريبية على المحرك المحلي، وراقب حالة كل وحدة.</p>
+    <div class="hero-cta"><a class="btn btn-primary" href="dashboard.html">ابدأ الآن</a><a class="btn btn-ghost" href="studio.html">استكشف الاستوديو</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg><b>NOVA <em>ULTRA</em></b></a>
+      <p>منصة توليد فيديو عربية بنموذج مبني من الصفر. بُني بالصدق الهندسي أولًا.</p>
+    </div>
+    <div><h4>المنتج</h4><a href="dashboard.html">إنشاء فيديو</a><a href="studio.html">الاستوديو</a><a href="characters.html">الشخصيات</a><a href="projects.html">مشاريعي</a><a href="library.html">المكتبة</a></div>
+    <div><h4>المنصة</h4><a href="models.html">النماذج</a><a href="engine.html">حالة المحرك</a><a href="admin.html">الإدارة</a><a href="quality.html">الجودة</a><a href="how-it-works.html">كيف يعمل</a><a href="works.html">الأعمال</a><a href="settings.html">الإعدادات</a><a href="auth.html">الدخول</a></div>
+    <div><h4>الهندسة</h4><span class="latin">STATUS.md</span><span class="latin">ROADMAP.md</span><span class="latin">ARCHITECTURE.md</span></div>
+    <div><h4>التقنية</h4><span class="latin">PyTorch · FastAPI</span><span class="latin">FFmpeg · Docker</span><span class="latin">PostgreSQL · Redis</span></div>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 <span class="latin">NOVA ULTRA</span>. المرحلة الأولى.</span><span>لا يدّعي هذا الموقع أن أي نموذج قد دُرِّب أو أن أي فيديو حقيقي قد وُلِّد.</span></div>
+</footer>
+
+<script src="assets/home.js"></script>
+</body>
+</html>
