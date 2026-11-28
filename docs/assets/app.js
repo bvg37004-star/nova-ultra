@@ -4,10 +4,12 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const qs = new URLSearchParams(location.search);
   const ORIGIN = location.protocol.startsWith("http") ? location.origin : "http://localhost:8000";
-  const API = () => qs.get("api") || ls.get("nova.api", null) || ORIGIN + "/api/v1";
+  const normApi = (u) => { u = String(u || "").trim().replace(/\/+$/, ""); if (!u) return ""; if (!/^https?:\/\//.test(u)) u = "https://" + u; return /\/api\/v1$/.test(u) ? u : u + "/api/v1"; };
+  const API = () => normApi(qs.get("api")) || normApi(ls.get("nova.api", null)) || ORIGIN + "/api/v1";
   const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const api = async (p, o) => { const r = await fetch(API() + p, o && { headers: { "content-type": "application/json" }, ...o }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status); return r.json(); };
+  if (qs.get("api")) ls.set("nova.api", normApi(qs.get("api")));
   const root = () => API().replace(/\/api\/v1$/, "");
   const fmtB = (n) => n == null ? "—" : n > 2 ** 30 ? (n / 2 ** 30).toFixed(1) + " GB" : n > 2 ** 20 ? (n / 2 ** 20).toFixed(1) + " MB" : (n / 1024).toFixed(0) + " KB";
   const empty = (t, s) => `<div class="empty-box"><b>${t}</b><span>${s || ""}</span></div>`;
@@ -19,7 +21,7 @@
   $("#menuBtn") && ($("#menuBtn").onclick = () => $("#side").classList.toggle("open"));
   let health = null;
   async function loadHealth() {
-    const chip = $("#apiChip");
+    const chip = $("#apiChip"); if (chip && !chip.dataset.bound) { chip.dataset.bound = 1; chip.style.cursor = "pointer"; chip.onclick = () => { const u = prompt("الصق عنوان السيرفر (https://xxxx.trycloudflare.com)", ""); if (u) { ls.set("nova.api", normApi(u)); location.reload(); } }; }
     try { health = await api("/engine/health"); if (chip) { chip.className = "chip ok"; chip.lastElementChild.textContent = "الواجهة متصلة"; } }
     catch (e) { health = null; if (chip) { chip.className = "chip"; chip.lastElementChild.textContent = "الواجهة البرمجية غير متصلة"; } }
     return health;
@@ -161,7 +163,7 @@
     },
     settings() {
       $("#apiUrl").value = API(); $("#dispName").value = ls.get("nova.name", "");
-      $("#saveSet").onclick = () => { ls.set("nova.api", $("#apiUrl").value); ls.set("nova.name", $("#dispName").value); $("#saved").hidden = false; };
+      $("#saveSet").onclick = () => { ls.set("nova.api", normApi($("#apiUrl").value)); ls.set("nova.name", $("#dispName").value); $("#saved").hidden = false; };
       $("#exportBtn").onclick = () => { $("#exportOut").value = JSON.stringify({ characters: chars(), film: ls.get("nova.film", null) }, null, 2); $("#exportOut").hidden = false; };
       $("#wipe").onclick = () => { if (!$("#wipe").dataset.arm) { $("#wipe").dataset.arm = 1; $("#wipe").textContent = "اضغط مرة أخرى لمسح كل البيانات المحلية"; return; } ["nova.chars2", "nova.film", "nova.film.step", "nova.name", "nova.api"].forEach((k) => localStorage.removeItem(k)); $("#wipe").textContent = "تم المسح"; };
       loadHealth();
